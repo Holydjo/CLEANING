@@ -2716,6 +2716,12 @@ p {
     align-items: flex-start;
   }
 
+  .get-some-love {
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    max-width: 100%;
+  }
+
   .review {
     width: 300px;
     padding: 24px;
@@ -2885,4 +2891,26 @@ p {
 
 .cards.four > * {
   min-width: 0;
+}
+
+/* Phones: grid columns may shrink below their longest word, and long words break instead of widening the page. */
+
+@media (max-width: 860px) {
+  .features,
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature h3,
+  .feature p,
+  .stat span,
+  .booking-steps,
+  .summary {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
 }
